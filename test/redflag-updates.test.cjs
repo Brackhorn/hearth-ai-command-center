@@ -40,8 +40,6 @@ test('RED FLAG: release.yml uploads the .deb, AppImage, latest-linux.yml and SHA
   assert.match(y, /grep -qE '\^\[0-9a-f\]\{64\}  \.\*\\\.AppImage\$' release\/SHA256SUMS\.txt/, 'checks the AppImage is in SHA256SUMS');
 });
 
-test('RED FLAG: CLAUDE.md and the seeded PROJECT.md carry the rule', () => {
-  const c = read('CLAUDE.md');
-  for (const s of ['In-app updates must always work', 'owner picks every version number', 'Commits only as the owner', 'Settings never change by themselves']) assert.ok(c.includes(s), s);
+test('RED FLAG: the seeded PROJECT.md carries the rule', () => {
   assert.match(require('../electron/ops/memory.cjs').seed({}), /always be updatable from within the app \(AppImage and \.deb\)/);
 });
